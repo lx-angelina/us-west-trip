@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美西·加州内华达 十二日大环线</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f0e8;--card:#fff;--text:#3d3226;--text2:#7a6b5d;
+  --accent:#a0522d;--accent2:#c4956a;--accent3:#8b7355;
+  --border:#e8ddd0;--green:#7a9a7a;--gold:#d4a853;--gray:#9a9088;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+h1,h2,h3{font-family:'Noto Serif SC',serif}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(245,240,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 24px}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{font-family:'Noto Serif SC',serif;font-weight:700;font-size:18px;color:var(--accent)}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text2);font-size:14px;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+@media(max-width:768px){.nav-links{display:none}}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#2c1810 0%,#5c3a21 40%,#8b5a2b 70%,#c4956a 100%)}
+.hero::before{content:'';position:absolute;inset:0;background:url('https://aka.doubaocdn.com/s/vSJRF4FWko') center/cover no-repeat;opacity:.65}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,24,16,.3) 0%,rgba(44,24,16,.5) 60%,rgba(245,240,232,1) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;color:#fff;padding:0 24px;max-width:900px}
+.hero-sub{font-size:13px;letter-spacing:4px;text-transform:uppercase;opacity:.85;margin-bottom:16px}
+.hero-title{font-size:clamp(36px,6vw,64px);font-weight:900;margin-bottom:12px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.hero-subtitle{font-size:clamp(18px,3vw,28px);font-weight:400;opacity:.9;margin-bottom:24px}
+.hero-desc{font-size:15px;opacity:.85;max-width:600px;margin:0 auto 40px;line-height:1.8}
+.hero-cards{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero-card{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:16px 24px;min-width:120px;text-align:center}
+.hero-card-num{font-size:28px;font-weight:700;font-family:'Noto Serif SC',serif}
+.hero-card-label{font-size:12px;opacity:.8;margin-top:4px}
+
+/* 通用section */
+.section{padding:80px 24px;max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:48px}
+.section-en{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--accent2);margin-bottom:8px}
+.section-en::before,.section-en::after{content:'——';margin:0 8px;color:var(--border)}
+.section-title{font-size:clamp(24px,4vw,36px);font-weight:700;color:var(--text)}
+.section-desc{font-size:14px;color:var(--text2);margin-top:8px}
+
+/* 行程时间线 */
+.timeline{position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:var(--border)}
+.day-item{position:relative;margin-bottom:24px}
+.day-dot{position:absolute;left:-34px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);z-index:1}
+.day-card{background:var(--card);border-radius:12px;border:1px solid var(--border);overflow:hidden;transition:box-shadow .2s}
+.day-card:hover{box-shadow:0 4px 20px rgba(160,82,45,.1)}
+.day-header{padding:16px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.day-header-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.day-num{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:700;color:var(--accent)}
+.day-date{font-size:13px;color:var(--text2)}
+.day-tag{background:var(--accent);color:#fff;font-size:11px;padding:2px 10px;border-radius:20px}
+.day-route{font-size:16px;font-weight:600;width:100%}
+.day-meta{display:flex;gap:16px;font-size:13px;color:var(--text2);flex-wrap:wrap}
+.day-meta span{display:flex;align-items:center;gap:4px}
+.day-toggle{font-size:13px;color:var(--accent);cursor:pointer;user-select:none}
+.day-body{display:none;padding:0 20px 20px;border-top:1px solid var(--border)}
+.day-body.open{display:block}
+.day-body p{margin:12px 0;font-size:14px;line-height:1.8}
+.day-body .time-label{display:inline-block;background:var(--accent);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;margin-right:8px;font-weight:500}
+
+/* 餐饮推荐 */
+.food-card{background:#faf6f0;border-radius:10px;padding:16px;margin:16px 0}
+.food-title{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.food-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.food-item:last-child{border-bottom:none}
+.food-tag{flex-shrink:0;background:var(--accent2);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;height:fit-content;margin-top:2px}
+.food-info{flex:1}
+.food-name{font-size:14px;font-weight:600}
+.food-desc{font-size:12px;color:var(--text2);margin-top:2px}
+.food-price{font-size:13px;color:var(--accent);font-weight:600;margin-top:4px}
+
+/* 住宿 */
+.hotel-card{background:var(--card);border-radius:10px;padding:16px;margin:16px 0;border:1px solid var(--border)}
+.hotel-title{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:8px}
+.hotel-desc{font-size:13px;color:var(--text2)}
+
+/* 景点标签 */
+.spot-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.spot-tag{background:#f0e8dd;color:var(--accent3);font-size:12px;padding:4px 12px;border-radius:20px}
+
+/* 地图按钮 */
+.map-btns{display:flex;gap:12px;margin-top:16px}
+.map-btn{flex:1;padding:10px;border-radius:8px;text-align:center;text-decoration:none;font-size:13px;font-weight:500;transition:opacity .2s}
+.map-btn:hover{opacity:.85}
+.map-btn.amap{background:var(--accent);color:#fff}
+.map-btn.gmap{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+
+/* 路线图 */
+.route-map{background:var(--card);border-radius:16px;padding:24px;border:1px solid var(--border)}
+.route-svg{width:100%;height:auto}
+.route-legend{display:flex;justify-content:center;gap:24px;margin-top:16px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.legend-dot{width:12px;height:12px;border-radius:50%}
+.legend-dot.hotel{background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 1px var(--accent)}
+.legend-dot.spot{background:var(--accent2)}
+.legend-line{width:20px;height:0;border-top:2px dashed var(--accent2)}
+
+/* 景点卡片 */
+.spots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.spot-card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--border);transition:transform .2s,box-shadow .2s}
+.spot-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(160,82,45,.12)}
+.spot-img{height:180px;background:linear-gradient(135deg,var(--accent2),var(--accent3));position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-size:48px}
+.spot-img-tags{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between}
+.spot-img-tag{background:rgba(160,82,45,.85);color:#fff;font-size:11px;padding:3px 10px;border-radius:4px}
+.spot-img-tag.light{background:rgba(255,255,255,.85);color:var(--accent)}
+.spot-body{padding:16px}
+.spot-name{font-size:16px;font-weight:600;margin-bottom:6px}
+.spot-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:10px}
+.spot-route{font-size:12px;color:var(--accent);margin-bottom:12px}
+
+/* 预算 */
+.budget-card{background:var(--card);border-radius:16px;padding:32px;margin-bottom:20px;border:1px solid var(--border);text-align:center}
+.budget-total{font-family:'Noto Serif SC',serif;font-size:clamp(36px,5vw,56px);font-weight:900;color:var(--accent);margin:16px 0}
+.budget-split{display:flex;justify-content:center;gap:40px;margin-top:20px;flex-wrap:wrap}
+.budget-split-item{text-align:center}
+.budget-split-num{font-size:22px;font-weight:700}
+.budget-split-label{font-size:12px;color:var(--text2)}
+.budget-chart-card{background:var(--card);border-radius:16px;padding:32px;border:1px solid var(--border)}
+.donut-wrap{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+.donut{width:200px;height:200px;border-radius:50%;position:relative}
+.donut-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.donut-center-num{font-size:24px;font-weight:700;font-family:'Noto Serif SC',serif}
+.donut-center-label{font-size:11px;color:var(--text2)}
+.budget-list{flex:1;min-width:240px}
+.budget-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.budget-color{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+.budget-name{flex:1;font-size:14px}
+.budget-pct{font-size:13px;color:var(--text2);width:40px;text-align:right}
+.budget-amount{font-size:14px;font-weight:600;width:70px;text-align:right}
+
+/* 贴士 */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tip-card{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border)}
+.tip-title{font-size:15px;font-weight:600;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.tip-content{font-size:13px;color:var(--text2);line-height:1.8}
+
+/* 页脚 */
+.footer{background:#3d3226;color:#c4b5a5;padding:40px 24px;text-align:center;font-size:13px}
+.footer a{color:var(--accent2);text-decoration:none}
+
+/* Wiki弹窗 */
+.modal{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex}
+.modal-content{background:var(--card);border-radius:16px;max-width:500px;width:100%;max-height:80vh;overflow-y:auto;padding:24px;position:relative}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;color:var(--text2)}
+.modal-title{font-size:20px;font-weight:700;margin-bottom:8px;font-family:'Noto Serif SC',serif}
+.modal-en{font-size:12px;color:var(--text2);margin-bottom:16px}
+.modal-body{font-size:14px;line-height:1.8;color:var(--text2)}
+.modal-spots{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">美西十二日</div>
+    <ul class="nav-links">
+      <li><a href="#itinerary">行程总览</a></li>
+      <li><a href="#route">路线点位</a></li>
+      <li><a href="#spots">沿途景点</a></li>
+      <li><a href="#budget">预算明细</a></li>
+      <li><a href="#tips">实用贴士</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-sub">WEST USA · 12 DAYS LOOP</div>
+    <h1 class="hero-title">美西·加州内华达</h1>
+    <div class="hero-subtitle">十二日大环线</div>
+    <p class="hero-desc">从旧金山湾区出发，沿太平洋海岸一号公路南下，穿越莫哈韦沙漠至拉斯维加斯，再经死亡谷、395公路进入内华达山脉，从Tioga Pass进入优胜美地，最后经酒乡返回旧金山——一圈看遍海岸、沙漠、雪山、峡谷与红杉林。</p>
+    <div class="hero-cards">
+      <div class="hero-card"><div class="hero-card-num">12天</div><div class="hero-card-label">行程时长</div></div>
+      <div class="hero-card"><div class="hero-card-num">3000km</div><div class="hero-card-label">自驾里程</div></div>
+      <div class="hero-card"><div class="hero-card-num">3000m</div><div class="hero-card-label">最高海拔</div></div>
+      <div class="hero-card"><div class="hero-card-num">20+</div><div class="hero-card-label">途经景点</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 行程总览 -->
+<section class="section" id="itinerary">
+  <div class="section-header">
+    <div class="section-en">ITINERARY</div>
+    <h2 class="section-title">行程总览</h2>
+    <div class="section-desc">十二天十一晚，顺时针环线穿越加州与内华达</div>
+  </div>
+  <div class="timeline">
+
+    <!-- D1 -->
+    <div class="day-item">
+      <div class="day-dot"></div>
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-header-left">
+            <span class="day-num">D1</span>
+            <span class="day-date">9/24 周三</span>
+            <span class="day-tag">行程起点</span>
+            <span class="day-route">抵达旧金山 · 市区初探</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="day-meta"><span>~25km</span><span>约40分钟</span><span>住旧金山</span></div>
+            <span class="day-toggle">展开 ▽</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <p><span class="time-label">上午</span>抵达旧金山国际机场（SFO），取车后前往市区酒店办理入住。调整时差，稍作休息。如果到得早，可以先逛联合广场附近。</p>
+          <p><span class="time-label">下午</span>前往金门大桥，步行穿过桥南侧人行步道，从最佳角度欣赏海湾全景。随后驱车前往渔人码头，看39号码头海狮群。</p>
+          <p><span class="time-label">晚上</span>傍晚登上双子峰或电报山看旧金山全景日落。晚餐后逛九曲花街，感受山城夜晚的浪漫氛围。</p>
+          <div class="food-card">
+            <div class="food-title">餐饮推荐</div>
+            <div class="food-item"><span class="food-tag">午餐</span><div class="food-info"><div class="food-name">旧金山·Scoma's海鲜</div><div class="food-desc">渔人码头老牌海鲜餐厅，蛤蜊浓汤面包碗是招牌</div><div class="food-price">人均$35</div></div></div>
+            <div class="food-item"><span class="food-tag">晚餐</span><div class="food-info"><div class="food-name">旧金山·Mission区墨西哥菜</div><div class="food-desc">La Taqueria，Mission区最正宗的墨西哥卷饼</div><div class="food-price">人均$15</div></div></div>
+          </div>
+          <div class="hotel-card"><div class="hotel-title">当晚住宿</div><div class="hotel-desc">旧金山联合广场附近，建议选四星酒店，方便步行游览市区</div></div>
+          <div class="map-btns">
+            <a class="map-btn amap" href="https://uri.amap.com/navigation?to=金门大桥,旧金山" target="_blank">高德地图</a>
+            <a class="map-btn gmap" href="https://www.google.com/maps/dir/SFO+Airport/Golden+Gate+Bridge" target="_blank">Google Map</a>
+          </div>
+          <div class="spot-tags"><span class="spot-tag">金门大桥</span><span class="spot-tag">渔人码头</span><span class="spot-tag">九曲花街</span><span class="spot-tag">双子峰</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D2 -->
+    <div class="day-item">
+      <div class="day-dot"></div>
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-header-left">
+            <span class="day-num">D2</span>
+            <span class="day-date">9/25 周四</span>
+            <span class="day-tag">深度游</span>
+            <span class="day-route">旧金山市区 · 斯坦福大学</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="day-meta"><span>~60km</span><span>约1.5小时</span><span>住旧金山</span></div>
+            <span class="day-toggle">展开 ▽</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <p><span class="time-label">上午</span>旧金山市区深度游：乘叮当车（Cable Car）穿越市中心，逛唐人街和北滩意大利区。</p>
+          <p><span class="time-label">下午</span>驱车南下前往帕洛阿尔托，参观斯坦福大学校园。漫步主广场，看胡佛塔和罗丹雕塑园。随后可逛硅谷附近的苹果公园访客中心。</p>
+          <p><span class="time-label">晚上</span>返回旧金山，在Ferry Building附近吃晚餐，逛海湾夜景。</p>
+          <div class="food-card">
+            <div class="food-title">餐饮推荐</div>
+            <div class="food-item"><span class="food-tag">早餐</span><div class="food-info"><div class="food-name">旧金山·美式Pancake</div><div class="food-desc">Mama's on Washington Square，北滩人气早餐店</div><div class="food-price">人均$18</div></div></div>
+            <div class="food-item"><span class="food-tag">午餐</span><div class="food-info"><div class="food-name">斯坦福·Coupa Cafe</div><div class="food-desc">校园内的委内瑞拉咖啡简餐，三明治和咖啡不错</div><div class="food-price">人均$15</div></div></div>
+            <div class="food-item"><span class="food-tag">晚餐</span><div class="food-info"><div class="food-name">旧金山·Ferry Building</div><div class="food-desc">Hog Island Oyster，新鲜生蚝和海鲜</div><div class="food-price">人均$40</div></div></div>
+          </div>
+          <div class="hotel-card"><div class="hotel-title">当晚住宿</div><div class="hotel-desc">旧金山联合广场附近，连住第二晚</div></div>
+          <div class="map-btns">
+            <a class="map-btn amap" href="https://uri.amap.com/navigation?to=斯坦福大学,加州" target="_blank">高德地图</a>
+            <a class="map-btn gmap" href="https://www.google.com/maps/dir/San+Francisco/Stanford+University" target="_blank">Google Map</a>
+          </div>
+          <div class="spot-tags"><span class="spot-tag">叮当车</span><span class="spot-tag">唐人街</span><span class="spot-tag">斯坦福大学</span><span class="spot-tag">硅谷</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D3 -->
+    <div class="day-item">
+      <div class="day-dot"></div>
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-header-left">
+            <span class="day-num">D3</span>
+            <span class="day-date">9/26 周五</span>
+            <span class="day-tag">海岸启程</span>
+            <span class="day-route">旧金山 → 蒙特雷/卡梅尔</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="day-meta"><span>~170km</span><span>约2小时</span><span>住蒙特雷</span></div>
+            <span class="day-toggle">展开 ▽</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <p><span class="time-label">上午</span>从旧金山出发，沿101公路南下至蒙特雷。途中可在Santa Cruz短暂停留，看海滩木板路。</p>
+          <p><span class="time-label">下午</span>走17英里Drive（17-Mile Drive），这是一条穿越卵石滩社区的景观公路，看孤柏树（Lone Cypress）和太平洋海岸。随后逛蒙特雷水族馆。</p>
+          <p><span class="time-label">晚上</span>前往卡梅尔小镇（Carmel-by-the-Sea），逛童话小屋风格的商业街，在小镇吃晚餐。</p>
+          <div class="food-card">
+            <div class="food-title">餐饮推荐</div>
+            <div class="food-item"><span class="food-tag">午餐</span><div class="food-info"><div class="food-name">蒙特雷·Old Fisherman's Grotto</div><div class="food-desc">渔人码头的海鲜餐厅，意面和蛤蜊浓汤不错</div><div class="food-price">人均$30</div></div></div>
+            <div class="food-item"><span class="food-tag">晚餐</span><div class="food-info"><div class="food-name">卡梅尔·La Bicyclette</div><div class="food-desc">卡梅尔小镇的法式乡村菜，氛围浪漫</div><div class="food-price">人均$45</div></div></div>
+          </div>
+          <div class="hotel-card"><div class="hotel-title">当晚住宿</div><div class="hotel-desc">蒙特雷或卡梅尔小镇，建议选海景房</div></div>
+          <div class="map-btns">
+            <a class="map-btn amap" href="https://uri.amap.com/navigation?to=蒙特雷,加州" target="_blank">高德地图</a>
+            <a class="map-btn gmap" href="https://www.google.com/maps/dir/San+Francisco/Monterey,CA" target="_blank">Google Map</a>
+          </div>
+          <div class="spot-tags"><span class="spot-tag">17英里Drive</span><span class="spot-tag">蒙特雷水族馆</span><span class="spot-tag">卡梅尔小镇</span><span class="spot-tag">孤柏树</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D4 -->
+    <div class="day-item">
+      <div class="day-dot"></div>
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-header-left">
+            <span class="day-num">D4</span>
+            <span class="day-date">9/27 周六</span>
+            <span class="day-tag">一号公路精华</span>
+            <span class="day-route">蒙特雷 → 大苏尔 → Cambria</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="day-meta"><span>~220km</span><span>约3-4小时</span><span>住Cambria</span></div>
+            <span class="day-toggle">展开 ▽</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <p><span class="time-label">上午</span>从蒙特雷出发，驶入一号公路最精华的大苏尔段。首先到达Bixby Creek大桥，这是大苏尔的标志性拱桥，在观景台拍照。</p>
+          <p><span class="time-label">下午</span>继续南下，在Julia Pfeiffer Burns州立公园看McWay瀑布（瀑布直接落入海中）。随后在Nepenthe餐厅午餐，俯瞰太平洋。</p>
+          <p><span class="time-label">晚上</span>抵达Cambria小镇入住。如果时间充裕，可在附近看象海豹滩（Piedras Blancas）。</p>
+          <div class="food-card">
+            <div class="food-title">餐饮推荐</div>
+            <div class="food-item"><span class="food-tag">午餐</span><div class="food-info"><div class="food-name">大苏尔·Nepenthe</div><div class="food-desc">悬崖上的餐厅，Ambrosia汉堡和无敌海景</div><div class="food-price">人均$25</div></div></div>
+            <div class="food-item"><span class="food-tag">晚餐</span><div class="food-info"><div class="food-name">Cambria·Robin's</div><div class="food-desc">Cambria小镇的创意菜，融合加州和亚洲风味</div><div class="food-price">人均$40</div></div></div>
+          </div>
+          <div class="hotel-card"><div class="hotel-title">当晚住宿</div><div class="hotel-desc">Cambria小镇，安静的海滨小镇，适合休息</div></div>
+          <div class="map-btns">
+            <a class="map-btn amap" href="https://uri.amap.com/navigation?to=Cambria,加州" target="_blank">高德地图</a>
+            <a class="map-btn gmap" href="https://www.google.com/maps/dir/Monterey,CA/Cambria,CA" target="_blank">Google Map</a>
+          </div>
+          <div class="spot-tags"><span class="spot-tag">Bixby大桥</span><span class="spot-tag">McWay瀑布</span><span class="spot-tag">赫氏古堡</span><span class="spot-tag">象海豹滩</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D5 -->
+    <div class="day-item">
+      <div class="day-dot"></div>
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-header-left">
+            <span class="day-num">D5</span>
+            <span class="day-date">9/28 周日</span>
+            <span class="day-tag">南下洛杉矶</span>
+            <span class="day-route">Cambria → 圣巴巴拉 → 洛杉矶</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="day-meta"><span>~350km</span><span>约4-5小时</span><span>住洛杉矶</span></div>
+            <span class="day-toggle">展开 ▽</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <p><span class="time-label">上午</span>从Cambria出发，沿一号公路继续南下。途中可在丹麦村Solvang短暂停留，逛北欧风格的小镇。</p>
+          <p><span class="time-label">下午</span>抵达圣巴巴拉，逛State Street和法院钟楼（可登顶看全城红顶）。在海边散步，感受南加州的阳光。</p>
+          <p><span class="time-label">晚上</span>继续南下抵达洛杉矶，入住酒店。晚餐可在韩国城吃烤肉。</p>
+          <div class="food-card">
+            <div class="food-title">餐饮推荐</div>
+            <div class="food-item"><span class="food-tag">午餐</span><div class="food-info"><div class="food-name">圣巴巴拉·La Super-Rica Taqueria</div><div class="food-desc">奥巴马都来过的墨西哥卷饼店，排队但值得</div><div class="food-price">人均$12</div></div></div>
+            <div class="food-item"><span class="food-tag">晚餐</span><div class="food-info"><div class="food-name">洛杉矶·韩国城烤肉</div><div class="food-desc">Kang Ho-dong Baekjeong，韩式烤五花肉</div><div class="food-price">人均$35</div></div></div>
+          </div>
+          <div class="hotel-card"><div class="hotel-title">当晚住宿</div><div class="hotel-desc">洛杉矶好莱坞或圣塔莫尼卡附近，方便次日游览</div></div>
+          <div class="map-btns">
+            <a class="map-btn amap" href="https://uri.amap.com/navigation?to=洛杉矶,加州" target="_blank">高德地图</a>
+            <a class="map-btn gmap" href="https://www.google.com/maps/dir/Cambria,CA/Los+Angeles,CA" target="_blank">Google Map</a>
+          </div>
+          <div class="spot-tags"><span class="spot-tag">丹麦村Solvang</span><span class="spot-tag">圣巴巴拉</span><span class="spot-tag">法院钟楼</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D6 -->
+    <div class="day-item">
+      <div class="day-dot"></div>
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-header-left">
+            <span class="day-num">D6</span>
+            <span class="day-date">9/29 周一</span>
+            <span class="day-tag">洛杉矶全天</span>
+            <span class="day-route">洛杉矶城市深度游</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="day-meta"><span>~50km</span><span>市内交通</span><span>住洛杉矶</span></div>
+            <span class="day-toggle">展开 ▽</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <p><span class="time-label">上午</span>好莱坞星光大道，看TCL中国剧院和杜比剧院。随后驱车前往比佛利山庄，逛罗迪欧大道看奢侈品店。</p>
+          <p><span class="time-label">下午</span>前往圣塔莫尼卡海滩，在66号公路终点牌拍照，坐摩天轮，在海滩散步。</p>
+          <p><span class="time-label">晚上</span>登上格里菲斯天文台，看洛杉矶全景和好莱坞标志，夜景绝美。</p>
+          <div class="food-card">
+            <div class="food-title">餐饮推荐</div>
+            <div class="food-item"><span class="food-tag">早餐</span><div class="food-info"><div class="food-name">洛杉矶·Melrose Ave</div><div class="food-desc">Square One Dining，美式早午餐，蛋料理出色</div><div class="food-price">人均$20</div></div></div>
+            <div class="food-item"><span class="food-tag">午餐</span><div class="food-info"><div class="food-name">圣塔莫尼卡·Bay Cities Italian Deli</div><div class="food-desc">百年意式熟食店，Godmother三明治是招牌</div><div class="food-price">人均$15</div></div></div>
+            <div class="food-item"><span class="food-tag">晚餐</span><div class="food-info"><div class="food-name">洛杉矶·In-N-Out Burger</div><div class="food-desc">加州必吃汉堡，Animal Style隐藏菜单</div><div class="food-price">人均$10</div></div></div>
+          </div>
+          <div class="hotel-card"><div class="hotel-title">当晚住宿</div><div class="hotel-desc">洛杉矶，连住第二晚</div></div>
+          <div class="map-btns">
+            <a class="map-btn amap" href="https://uri.amap.com/navigation?to=格里菲斯天文台,洛杉矶" target="_blank">高德地图</a>
+            <a class="map-btn gmap" href="https://www.google.com/maps/dir/Hollywood/Griffith+Observatory" target="_blank">Google Map</a>
+          </div>
+          <div class="spot-tags"><span class="spot-tag">好莱坞</span><span class="spot-tag">圣塔莫尼卡</span><span class="spot-tag">比佛利山庄</span><span class="spot-tag">格里菲斯天文台</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D7 -->
+    <div class="day-item">
+      <div class="day-dot"></div>
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-header-left">
+            <span class="day-num">D7</span>
+            <span class="day-date">9/30 周二</span>
+            <span class="day-tag">穿越沙漠</span>
+            <span class="day-route">洛杉矶 → 拉斯维加斯</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="day-meta"><span>~430km</span><span>约4小时</span><span>住拉斯维加斯</span></div>
+            <span class="day-toggle">展开 ▽</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <p><span class="time-label">上午</span>从洛杉矶出发，沿15号公路穿越莫哈韦沙漠北上。途中可在Outlets at Barstow短暂休息购物。</p>
+          <p><span class="time-label">下午</span>抵达拉斯维加斯，办理酒店入住。下午在大道上逛酒店，看凯撒宫、威尼斯人、百乐宫等主题酒店。</p>
+          <p><span class="time-label">晚上</span>看Bellagio音乐喷泉秀，晚餐后逛拉斯维加斯大道夜景，感受不夜城的魅力。</p>
+          <div class="food-card">
+            <div class="food-title">餐饮推荐</div>
+            <div class="food-item"><span class="food-tag">午餐</span><div class="food-info"><div class="food-name">路上·快餐</div><div class="food-desc">In-N-Out或Subway，简单快捷</div><div class="food-price">人均$10</div></div></div>
+            <div class="food-item"><span class="food-tag">晚餐</span><div class="food-info"><div class="food-name">拉斯维加斯·Bellagio Buffet</div><div class="food-desc">百乐宫自助餐，海鲜和甜品丰富</div><div class="food-price">人均$45</div></div></div>
+          </div>
+          <div class="hotel-card"><div class="hotel-title">当晚住宿</div><div class="hotel-desc">拉斯维加斯大道上的酒店，建议选中心位置（如Paris、Bally's）</div></div>
+          <div class="map-btns">
+            <a class="map-btn amap" href="https://uri.amap.com/navigation?to=拉斯维加斯,内华达" target="_blank">高德地图</a>
+            <a class="map-btn gmap" href="https://www.google.com/maps/dir/Los+Angeles,CA/Las+Vegas,NV" target="_blank">Google Map</a>
+          </div>
+          <div class="spot-tags"><span class="spot-tag">莫哈韦沙漠</span><span class="spot-tag">Bellagio喷泉</span><span class="spot-tag">拉斯维加斯大道</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D8 -->
+    <div class="day-item">
+      <div class="day-dot"></div>
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-header-left">
+            <span class="day-num">D8</span>
+            <span class="day-date">10/1 周三</span>
+            <span class="day-tag">购物+秀</span>
+            <span class="day-route">拉斯维加斯全天</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="day-meta"><span>~30km</span><span>市内交通</span><span>住拉斯维加斯</span></div>
+            <span class="day-toggle">展开 ▽</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <p><span class="time-label">上午</span>前往Las Vegas North Premium Outlets购物，税率仅8.25%，是全程购物最划算的地方。</p>
+          <p><span class="time-label">下午</span>回酒店休息，或逛酒店内的购物中心（如凯撒宫的Forum Shops）。</p>
+          <p><span class="time-label">晚上</span>在巴黎酒店看Rouge秀（成人向，性感歌舞表演）。秀后逛Fremont Street老城区，看天幕灯光秀。</p>
+          <div class="food-card">
+            <div class="food-title">餐饮推荐</div>
+            <div class="food-item"><span class="food-tag">早餐</span><div class="food-info"><div class="food-name">酒店·自助早餐</div><div class="food-desc">酒店内早餐，简单快捷</div><div class="food-price">人均$15</div></div></div>
+            <div class="food-item"><span class="food-tag">午餐</span><div class="food-info"><div class="food-name">Outlets·美食广场</div><div class="food-desc">Food Court内各种快餐选择</div><div class="food-price">人均$12</div></div></div>
+            <div class="food-item"><span class="food-tag">晚餐</span><div class="food-info"><div class="food-name">巴黎酒店·法国菜</div><div class="food-desc">Mon Ami Gabi，秀前法式简餐，可看铁塔</div><div class="food-price">人均$35</div></div></div>
+          </div>
+          <div class="hotel-card"><div class="hotel-title">当晚住宿</div><div class="hotel-desc">拉斯维加斯，连住第二晚</div></div>
+          <div class="map-btns">
+            <a class="map-btn amap" href="https://uri.amap.com/navigation?to=巴黎酒店,拉斯维加斯" target="_blank">高德地图</a>
+            <a class="map-btn gmap" href="https://www.google.com/maps/dir/Hotel/Paris+Las+Vegas" target="_blank">Google Map</a>
+          </div>
+          <div class="spot-tags"><span class="spot-tag">Premium Outlets</span><span class="spot-tag">Rouge秀</span><span class="spot-tag">Fremont Street</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D9 -->
+    <div class="day-item">
+      <div class="day-dot" style="background:#c0392b"></div>
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-header-left">
+            <span class="day-num">D9</span>
+            <span class="day-date">10/2 周四</span>
+            <span class="day-tag" style="background:#c0392b">全程最赶</span>
+            <span class="day-route">拉斯维加斯 → 死亡谷 → Mammoth</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="day-meta"><span>~450km</span><span>约5.5小时</span><span>住Mammoth</span></div>
+            <span class="day-toggle">展开 ▽</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <p><span class="time-label">清晨</span>早起从拉斯维加斯出发，驱车前往死亡谷国家公园。建议早上到达，避开中午高温。</p>
+          <p><span class="time-label">上午</span>死亡谷游览：恶水盆地（北美最低点-86米）、扎布里斯基角（彩色山谷）、艺术家调色板。注意补水和防晒。</p>
+          <p><span class="time-label">下午</span>从死亡谷西侧出园，沿395公路北上，穿越欧文斯谷，傍晚抵达Mammoth Lakes。沿途可看独立岩（Independence Rock）。</p>
+          <div class="food-card">
+            <div class="food-title">餐饮推荐</div>
+            <div class="food-item"><span class="food-tag">早餐</span><div class="food-info"><div class="food-name">拉斯维加斯·打包</div><div class="food-desc">酒店早餐或麦当劳打包，路上吃</div><div class="food-price">人均$10</div></div></div>
+            <div class="food-item"><span class="food-tag">午餐</span><div class="food-info"><div class="food-name">死亡谷·游客中心</div><div class="food-desc">简单三明治和零食，园内餐厅选择少</div><div class="food-price">人均$15</div></div></div>
+            <div class="food-item"><span class="food-tag">晚餐</span><div class="food-info"><div class="food-name">Mammoth·Giovanni's</div><div class="food-desc">意大利餐厅，披萨和意面，滑雪小镇人气店</div><div class="food-price">人均$30</div></div></div>
+          </div>
+          <div class="hotel-card"><div class="hotel-title">当晚住宿</div><div class="hotel-desc">Mammoth Lakes小镇，建议选带厨房的公寓式酒店</div></div>
+          <div class="map-btns">
+            <a class="map-btn amap" href="https://uri.amap.com/navigation?to=Mammoth Lakes,加州" target="_blank">高德地图</a>
+            <a class="map-btn gmap" href="https://www.google.com/maps/dir/Las+Vegas,NV/Mammoth+Lakes,CA" target="_blank">Google Map</a>
+          </div>
+          <div class="spot-tags"><span class="spot-tag">恶水盆地</span><span class="spot-tag">扎布里斯基角</span><span class="spot-tag">395公路</span><span class="spot-tag">Mammoth湖</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D10 -->
+    <div class="day-item">
+      <div class="day-dot"></div>
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-header-left">
+            <span class="day-num">D10</span>
+            <span class="day-date">10/3 周五</span>
+            <span class="day-tag">优胜美地</span>
+            <span class="day-route">Mammoth → 优胜美地东门 → El Portal</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="day-meta"><span>~120km</span><span>约1小时</span><span>住El Portal</span></div>
+            <span class="day-toggle">展开 ▽</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <p><span class="time-label">上午</span>从Mammoth出发，经Tioga Pass（海拔约3000米）进入优胜美地国家公园东门。沿途看Tenaya湖和Olmsted观景点。</p>
+          <p><span class="time-label">下午</span>进入优胜美地谷，看Half Dome、El Capitan、优胜美地瀑布。在山谷内徒步，感受花岗岩峰林的震撼。</p>
+          <p><span class="time-label">晚上</span>前往冰川点（Glacier Point）看日落，俯瞰整个优胜美地谷。随后出园住El Portal。</p>
+          <div class="food-card">
+            <div class="food-title">餐饮推荐</div>
+            <div class="food-item"><span class="food-tag">早餐</span><div class="food-info"><div class="food-name">Mammoth·咖啡店</div><div class="food-desc">小镇咖啡店，早餐三明治和咖啡</div><div class="food-price">人均$12</div></div></div>
+            <div class="food-item"><span class="food-tag">午餐</span><div class="food-info"><div class="food-name">优胜美地·Base Camp Eatery</div><div class="food-desc">园内自助餐厅，简单快捷</div><div class="food-price">人均$20</div></div></div>
+            <div class="food-item"><span class="food-tag">晚餐</span><div class="food-info"><div class="food-name">El Portal·The Parkery</div><div class="food-desc">园门口的美式餐厅，汉堡和沙拉</div><div class="food-price">人均$25</div></div></div>
+          </div>
+          <div class="hotel-card"><div class="hotel-title">当晚住宿</div><div class="hotel-desc">El Portal（优胜美地西门外），园内住宿需提前数月预订</div></div>
+          <div class="map-btns">
+            <a class="map-btn amap" href="https://uri.amap.com/navigation?to=优胜美地国家公园,加州" target="_blank">高德地图</a>
+            <a class="map-btn gmap" href="https://www.google.com/maps/dir/Mammoth+Lakes,CA/Yosemite+Valley" target="_blank">Google Map</a>
+          </div>
+          <div class="spot-tags"><span class="spot-tag">Tioga Pass</span><span class="spot-tag">Half Dome</span><span class="spot-tag">El Capitan</span><span class="spot-tag">冰川点</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D11 -->
+    <div class="day-item">
+      <div class="day-dot"></div>
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-header-left">
+            <span class="day-num">D11</span>
+            <span class="day-date">10/4 周六</span>
+            <span class="day-tag">返程日</span>
+            <span class="day-route">优胜美地 → Sonoma → SFO机场</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="day-meta"><span>~350km</span><span>约4.5小时</span><span>次日航班</span></div>
+            <span class="day-toggle">展开 ▽</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <p><span class="time-label">上午</span>再次进入优胜美地，前往马里波萨红杉林（Mariposa Grove），看千年巨杉。随后从西门出园。</p>
+          <p><span class="time-label">下午</span>驱车前往Sonoma酒乡小镇，逛Sonoma广场和Mission传教站。不品酒，买些橄榄油、奶酪、巧克力做伴手礼。</p>
+          <p><span class="time-label">晚上</span>驱车前往旧金山SFO机场（约1.5小时），还车后在机场休息，次日凌晨01:05航班返程。</p>
+          <div class="food-card">
+            <div class="food-title">餐饮推荐</div>
+            <div class="food-item"><span class="food-tag">早餐</span><div class="food-info"><div class="food-name">优胜美地·园内</div><div class="food-desc">简单早餐，或自带面包咖啡</div><div class="food-price">人均$10</div></div></div>
+            <div class="food-item"><span class="food-tag">午餐</span><div class="food-info"><div class="food-name">Sonoma·The Girl & The Fig</div><div class="food-desc">Sonoma广场的法式乡村菜，无花果沙拉是招牌</div><div class="food-price">人均$30</div></div></div>
+            <div class="food-item"><span class="food-tag">晚餐</span><div class="food-info"><div class="food-name">SFO机场·餐厅</div><div class="food-desc">机场内各种选择，简单吃</div><div class="food-price">人均$20</div></div></div>
+          </div>
+          <div class="hotel-card"><div class="hotel-title">当晚住宿</div><div class="hotel-desc">机场附近酒店或直接在机场休息，次日凌晨01:05航班返程</div></div>
+          <div class="map-btns">
+            <a class="map-btn amap" href="https://uri.amap.com/navigation?to=旧金山机场,SFO" target="_blank">高德地图</a>
+            <a class="map-btn gmap" href="https://www.google.com/maps/dir/Yosemite+Valley/SFO+Airport" target="_blank">Google Map</a>
+          </div>
+          <div class="spot-tags"><span class="spot-tag">马里波萨红杉林</span><span class="spot-tag">Sonoma广场</span><span class="spot-tag">Mission传教站</span><span class="spot-tag">SFO机场</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 路线点位图 -->
+<section class="section" id="route">
+  <div class="section-header">
+    <div class="section-en">ROUTE MAP</div>
+    <h2 class="section-title">路线点位图</h2>
+    <div class="section-desc">十二日美西大环线 · 全程约3000km</div>
+  </div>
+  <div class="route-map">
+    <svg class="route-svg" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg">
+      <!-- 自驾路线（虚线） -->
+      <path d="M 180,120 Q 280,60 400,80 Q 520,100 600,180 Q 680,260 660,360 Q 640,440 540,480 Q 440,520 340,490 Q 240,460 180,380 Q 120,300 140,220 Q 160,160 180,120 Z"
+            fill="none" stroke="#c4956a" stroke-width="3" stroke-dasharray="8,6"/>
+
+      <!-- 住宿城镇（大圆点） -->
+      <!-- 旧金山 D1/D2 -->
+      <circle cx="180" cy="120" r="16" fill="#a0522d" stroke="#fff" stroke-width="3" onclick="openModal('旧金山')" style="cursor:pointer"/>
+      <text x="180" y="155" text-anchor="middle" font-size="13" font-weight="600" fill="#3d3226">旧金山</text>
+      <text x="180" y="170" text-anchor="middle" font-size="10" fill="#7a6b5d">D1/D2</text>
+
+      <!-- 蒙特雷 D3 -->
+      <circle cx="140" cy="260" r="14" fill="#a0522d" stroke="#fff" stroke-width="3" onclick="openModal('蒙特雷')" style="cursor:pointer"/>
+      <text x="100" y="265" text-anchor="end" font-size="13" font-weight="600" fill="#3d3226">蒙特雷</text>
+      <text x="100" y="280" text-anchor="end" font-size="10" fill="#7a6b5d">D3</text>
+
+      <!-- Cambria D4 -->
+      <circle cx="200" cy="400" r="14" fill="#a0522d" stroke="#fff" stroke-width="3" onclick="openModal('大苏尔')" style="cursor:pointer"/>
+      <text x="200" y="430" text-anchor="middle" font-size="13" font-weight="600" fill="#3d3226">大苏尔/Cambria</text>
+      <text x="200" y="445" text-anchor="middle" font-size="10" fill="#7a6b5d">D4</text>
+
+      <!-- 洛杉矶 D5/D6 -->
+      <circle cx="400" cy="500" r="16" fill="#a0522d" stroke="#fff" stroke-width="3" onclick="openModal('洛杉矶')" style="cursor:pointer"/>
+      <text x="400" y="535" text-anchor="middle" font-size="13" font-weight="600" fill="#3d3226">洛杉矶</text>
+      <text x="400" y="550" text-anchor="middle" font-size="10" fill="#7a6b5d">D5/D6</text>
+
+      <!-- 拉斯维加斯 D7/D8 -->
+      <circle cx="640" cy="380" r="16" fill="#a0522d" stroke="#fff" stroke-width="3" onclick="openModal('拉斯维加斯')" style="cursor:pointer"/>
+      <text x="680" y="385" text-anchor="start" font-size="13" font-weight="600" fill="#3d3226">拉斯维加斯</text>
+      <text x="680" y="400" text-anchor="start" font-size="10" fill="#7a6b5d">D7/D8</text>
+
+      <!-- Mammoth D9 -->
+      <circle cx="580" cy="180" r="14" fill="#a0522d" stroke="#fff" stroke-width="3" onclick="openModal('Mammoth')" style="cursor:pointer"/>
+      <text x="620" y="175" text-anchor="start" font-size="13" font-weight="600" fill="#3d3226">Mammoth</text>
+      <text x="620" y="190" text-anchor="start" font-size="10" fill="#7a6b5d">D9</text>
+
+      <!-- 优胜美地 D10 -->
+      <circle cx="400" cy="100" r="16" fill="#a0522d" stroke="#fff" stroke-width="3" onclick="openModal('优胜美地')" style="cursor:pointer"/>
+      <text x="400" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#3d3226">优胜美地</text>
+      <text x="400" y="55" text-anchor="middle" font-size="10" fill="#7a6b5d">D10</text>
+
+      <!-- Sonoma D11（途经点，小圆点） -->
+      <circle cx="260" cy="90" r="8" fill="#c4956a" onclick="openModal('Sonoma')" style="cursor:pointer"/>
+      <text x="260" y="75" text-anchor="middle" font-size="11" fill="#7a6b5d">Sonoma</text>
+
+      <!-- 途经景点（小圆点） -->
+      <circle cx="155" cy="190" r="6" fill="#c4956a"/>
+      <text x="130" y="195" text-anchor="end" font-size="10" fill="#9a9088">17英里</text>
+
+      <circle cx="165" cy="330" r="6" fill="#c4956a"/>
+      <text x="140" y="335" text-anchor="end" font-size="10" fill="#9a9088">Bixby大桥</text>
+
+      <circle cx="290" cy="460" r="6" fill="#c4956a"/>
+      <text x="310" y="465" text-anchor="start" font-size="10" fill="#9a9088">圣巴巴拉</text>
+
+      <circle cx="540" cy="450" r="6" fill="#c4956a"/>
+      <text x="560" y="455" text-anchor="start" font-size="10" fill="#9a9088">死亡谷</text>
+
+      <circle cx="500" cy="130" r="6" fill="#c4956a"/>
+      <text x="520" y="135" text-anchor="start" font-size="10" fill="#9a9088">Tioga Pass</text>
+
+      <circle cx="320" cy="80" r="6" fill="#c4956a"/>
+      <text x="320" y="65" text-anchor="middle" font-size="10" fill="#9a9088">斯坦福</text>
+    </svg>
+    <div class="route-legend">
+      <div class="legend-item"><div class="legend-dot hotel"></div>住宿城镇</div>
+      <div class="legend-item"><div class="legend-dot spot"></div>途经景点</div>
+      <div class="legend-item"><div class="legend-line"></div>自驾路线</div>
+    </div>
+    <p style="text-align:center;font-size:12px;color:#9a9088;margin-top:12px">点击住宿城镇可查看详细介绍</p>
+  </div>
+</section>
+
+<!-- 沿途景点 -->
+<section class="section" id="spots">
+  <div class="section-header">
+    <div class="section-en">ATTRACTIONS</div>
+    <h2 class="section-title">沿途景点</h2>
+    <div class="section-desc">精选11个必访地标，覆盖海岸、沙漠、雪山与城市</div>
+  </div>
+  <div class="spots-grid">
+
+    <div class="spot-card">
+      <div class="spot-img" style="background:linear-gradient(135deg,#d4a853,#a0522d)">
+        <div class="spot-img-tags">
+          <span class="spot-img-tag">旧金山</span>
+          <span class="spot-img-tag light">桥梁/地标</span>
+        </div>
+        <span style="font-size:42px;opacity:.9">🌉</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-name">金门大桥 · 旧金山地标</div>
+        <div class="spot-desc">世界最著名的悬索桥之一，橙红色桥身横跨金门海峡，是旧金山的象征。可步行过桥，从南侧观景台拍全景。</div>
+        <div class="spot-route">旧金山市区 → 金门大桥 ~5km</div>
+        <div class="map-btns">
+          <a class="map-btn amap" href="https://uri.amap.com/navigation?to=金门大桥,旧金山" target="_blank">高德地图</a>
+          <a class="map-btn gmap" href="https://www.google.com/maps/search/Golden+Gate+Bridge" target="_blank">Google Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card">
+      <div class="spot-img" style="background:linear-gradient(135deg,#7a9a7a,#5a7a5a)">
+        <div class="spot-img-tags">
+          <span class="spot-img-tag">一号公路</span>
+          <span class="spot-img-tag light">海岸/公路</span>
+        </div>
+        <span style="font-size:42px;opacity:.9">🛣️</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-name">17英里 Drive · 卵石滩景观</div>
+        <div class="spot-desc">穿越卵石滩社区的私人景观公路，沿太平洋海岸蜿蜒，看孤柏树（Lone Cypress）和海豹岩，是一号公路精华段。</div>
+        <div class="spot-route">蒙特雷 → 17英里 Drive ~10km</div>
+        <div class="map-btns">
+          <a class="map-btn amap" href="https://uri.amap.com/navigation?to=17英里Drive,蒙特雷" target="_blank">高德地图</a>
+          <a class="map-btn gmap" href="https://www.google.com/maps/search/17+Mile+Drive" target="_blank">Google Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card">
+      <div class="spot-img" style="background:linear-gradient(135deg,#8b7355,#6b5344)">
+        <div class="spot-img-tags">
+          <span class="spot-img-tag">大苏尔</span>
+          <span class="spot-img-tag light">桥梁/海岸</span>
+        </div>
+        <span style="font-size:42px;opacity:.9">🌉</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-name">Bixby Creek大桥 · 大苏尔标志</div>
+        <div class="spot-desc">大苏尔最著名的混凝土拱桥，建于1932年。桥身横跨峭壁峡谷，背景是壮阔的太平洋，一号公路必停打卡点。</div>
+        <div class="spot-route">蒙特雷 → Bixby大桥 ~40km</div>
+        <div class="map-btns">
+          <a class="map-btn amap" href="https://uri.amap.com/navigation?to=Bixby Creek大桥,大苏尔" target="_blank">高德地图</a>
+          <a class="map-btn gmap" href="https://www.google.com/maps/search/Bixby+Creek+Bridge" target="_blank">Google Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card">
+      <div class="spot-img" style="background:linear-gradient(135deg,#94d8c3,#5a9a8a)">
+        <div class="spot-img-tags">
+          <span class="spot-img-tag">大苏尔</span>
+          <span class="spot-img-tag light">瀑布/海岸</span>
+        </div>
+        <span style="font-size:42px;opacity:.9">💧</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-name">McWay瀑布 · 海上瀑布</div>
+        <div class="spot-desc">Julia Pfeiffer Burns州立公园内的80英尺瀑布，水流直接落入太平洋，是加州唯一的海岸瀑布。从观景台步行5分钟即达。</div>
+        <div class="spot-route">Bixby大桥 → McWay瀑布 ~30km</div>
+        <div class="map-btns">
+          <a class="map-btn amap" href="https://uri.amap.com/navigation?to=McWay瀑布,大苏尔" target="_blank">高德地图</a>
+          <a class="map-btn gmap" href="https://www.google.com/maps/search/McWay+Falls" target="_blank">Google Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card">
+      <div class="spot-img" style="background:linear-gradient(135deg,#e4d48f,#c4a453)">
+        <div class="spot-img-tags">
+          <span class="spot-img-tag">洛杉矶</span>
+          <span class="spot-img-tag light">海滩/码头</span>
+        </div>
+        <span style="font-size:42px;opacity:.9">🏖️</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-name">圣塔莫尼卡海滩 · 洛杉矶海滨</div>
+        <div class="spot-desc">洛杉矶最著名的海滩度假区，66号公路终点。摩天轮、太平洋公园、码头自行车道，日落时分美到窒息。</div>
+        <div class="spot-route">比弗利山庄 → 圣塔莫尼卡 ~20km</div>
+        <div class="map-btns">
+          <a class="map-btn amap" href="https://uri.amap.com/navigation?to=圣塔莫尼卡海滩,洛杉矶" target="_blank">高德地图</a>
+          <a class="map-btn gmap" href="https://www.google.com/maps/search/Santa+Monica+Pier" target="_blank">Google Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card">
+      <div class="spot-img" style="background:linear-gradient(135deg,#c9a7e8,#9a7ac8)">
+        <div class="spot-img-tags">
+          <span class="spot-img-tag">拉斯维加斯</span>
+          <span class="spot-img-tag light">喷泉/秀场</span>
+        </div>
+        <span style="font-size:42px;opacity:.9">⛲</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-name">Bellagio喷泉 · 拉斯维加斯</div>
+        <div class="spot-desc">百乐宫酒店前的音乐喷泉，每15分钟一场，水柱随音乐舞动，最高可达140米。夜晚配合灯光，是拉斯维加斯必看免费秀。</div>
+        <div class="spot-route">拉斯维加斯大道中心</div>
+        <div class="map-btns">
+          <a class="map-btn amap" href="https://uri.amap.com/navigation?to=Bellagio喷泉,拉斯维加斯" target="_blank">高德地图</a>
+          <a class="map-btn gmap" href="https://www.google.com/maps/search/Bellagio+Fountains" target="_blank">Google Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card">
+      <div class="spot-img" style="background:linear-gradient(135deg,#f4b393,#d48363)">
+        <div class="spot-img-tags">
+          <span class="spot-img-tag">死亡谷</span>
+          <span class="spot-img-tag light">沙漠/盆地</span>
+        </div>
+        <span style="font-size:42px;opacity:.9">🏜️</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-name">恶水盆地 · 北美最低点</div>
+        <div class="spot-desc">死亡谷国家公园内的盐滩，海拔-86米，是北美最低点。白色盐壳一望无际，远处是黑山，日出日落时分光影绝美。</div>
+        <div class="spot-route">拉斯维加斯 → 恶水盆地 ~200km</div>
+        <div class="map-btns">
+          <a class="map-btn amap" href="https://uri.amap.com/navigation?to=恶水盆地,死亡谷" target="_blank">高德地图</a>
+          <a class="map-btn gmap" href="https://www.google.com/maps/search/Badwater+Basin" target="_blank">Google Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card">
+      <div class="spot-img" style="background:linear-gradient(135deg,#9bbbf4,#6b8bc4)">
+        <div class="spot-img-tags">
+          <span class="spot-img-tag">优胜美地</span>
+          <span class="spot-img-tag light">山峰/峡谷</span>
+        </div>
+        <span style="font-size:42px;opacity:.9">⛰️</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-name">Half Dome · 优胜美地标志</div>
+        <div class="spot-desc">优胜美地最著名的花岗岩穹丘，海拔2693米，一面是垂直绝壁。从山谷内多个角度都能看到，是攀岩者的圣地。</div>
+        <div class="spot-route">优胜美地谷内</div>
+        <div class="map-btns">
+          <a class="map-btn amap" href="https://uri.amap.com/navigation?to=Half Dome,优胜美地" target="_blank">高德地图</a>
+          <a class="map-btn gmap" href="https://www.google.com/maps/search/Half+Dome+Yosemite" target="_blank">Google Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card">
+      <div class="spot-img" style="background:linear-gradient(135deg,#a2ddaa,#72ad7a)">
+        <div class="spot-img-tags">
+          <span class="spot-img-tag">优胜美地</span>
+          <span class="spot-img-tag light">岩壁/攀岩</span>
+        </div>
+        <span style="font-size:42px;opacity:.9">🪨</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-name">El Capitan · 世界最大花岗岩壁</div>
+        <div class="spot-desc">优胜美地谷北侧的巨型花岗岩壁，垂直高度914米，是世界上最大的单体花岗岩。从谷底仰望震撼无比，是攀岩界的终极挑战。</div>
+        <div class="spot-route">优胜美地谷内</div>
+        <div class="map-btns">
+          <a class="map-btn amap" href="https://uri.amap.com/navigation?to=El Capitan,优胜美地" target="_blank">高德地图</a>
+          <a class="map-btn gmap" href="https://www.google.com/maps/search/El+Capitan+Yosemite" target="_blank">Google Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card">
+      <div class="spot-img" style="background:linear-gradient(135deg,#bde09a,#8db06a)">
+        <div class="spot-img-tags">
+          <span class="spot-img-tag">优胜美地</span>
+          <span class="spot-img-tag light">红杉/森林</span>
+        </div>
+        <span style="font-size:42px;opacity:.9">🌲</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-name">马里波萨红杉林 · 千年巨杉</div>
+        <div class="spot-desc">优胜美地最大的红杉林，拥有500多棵巨型红杉，树龄可达2000-3000年。其中"灰熊巨人"是世界第五大树，需步行穿越隧道树。</div>
+        <div class="spot-route">优胜美地南门 → 红杉林 ~10km</div>
+        <div class="map-btns">
+          <a class="map-btn amap" href="https://uri.amap.com/navigation?to=马里波萨红杉林,优胜美地" target="_blank">高德地图</a>
+          <a class="map-btn gmap" href="https://www.google.com/maps/search/Mariposa+Grove" target="_blank">Google Map</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card">
+      <div class="spot-img" style="background:linear-gradient(135deg,#e4d48f,#b4a45f)">
+        <div class="spot-img-tags">
+          <span class="spot-img-tag">Sonoma</span>
+          <span class="spot-img-tag light">酒乡/广场</span>
+        </div>
+        <span style="font-size:42px;opacity:.9">🍇</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-name">Sonoma广场 · 加州酒乡</div>
+        <div class="spot-desc">索诺玛小镇中心的历史广场，周围环绕着Mission传教站、精品店和餐厅。相比纳帕更朴实，适合逛广场、买橄榄油和奶酪伴手礼。</div>
+        <div class="spot-route">优胜美地 → Sonoma ~250km</div>
+        <div class="map-btns">
+          <a class="map-btn amap" href="https://uri.amap.com/navigation?to=Sonoma广场,加州" target="_blank">高德地图</a>
+          <a class="map-btn gmap" href="https://www.google.com/maps/search/Sonoma+Plaza" target="_blank">Google Map</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 预算明细 -->
+<section class="section" id="budget">
+  <div class="section-header">
+    <div class="section-en">BUDGET</div>
+    <h2 class="section-title">预算明细</h2>
+    <div class="section-desc">2人 SUV 1辆 · 12天11晚</div>
+  </div>
+
+  <div class="budget-card">
+    <div style="font-size:14px;color:var(--text2)">两人合计</div>
+    <div class="budget-total">¥30,000</div>
+    <div class="budget-split">
+      <div class="budget-split-item">
+        <div class="budget-split-num" style="color:var(--accent)">¥15,000</div>
+        <div class="budget-split-label">人均 (2人)</div>
+      </div>
+      <div class="budget-split-item">
+        <div class="budget-split-num" style="color:var(--accent3)">¥10,500</div>
+        <div class="budget-split-label">人均 (4人同行)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="budget-chart-card">
+    <div style="font-size:16px;font-weight:600;margin-bottom:20px">费用构成</div>
+    <div class="donut-wrap">
+      <svg class="donut" viewBox="0 0 200 200">
+        <!-- 交通 22% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#a0522d" stroke-width="30"
+                stroke-dasharray="96.8 439.8" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+        <!-- 住宿 39% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#c4956a" stroke-width="30"
+                stroke-dasharray="171.5 439.8" stroke-dashoffset="-96.8" transform="rotate(-90 100 100)"/>
+        <!-- 门票 4% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#d4a853" stroke-width="30"
+                stroke-dasharray="17.6 439.8" stroke-dashoffset="-268.3" transform="rotate(-90 100 100)"/>
+        <!-- 餐饮 24% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#7a9a7a" stroke-width="30"
+                stroke-dasharray="105.6 439.8" stroke-dashoffset="-285.9" transform="rotate(-90 100 100)"/>
+        <!-- 其他 11% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#9a9088" stroke-width="30"
+                stroke-dasharray="48.4 439.8" stroke-dashoffset="-391.5" transform="rotate(-90 100 100)"/>
+      </svg>
+      <div class="budget-list">
+        <div class="budget-row">
+          <div class="budget-color" style="background:#a0522d"></div>
+          <div class="budget-name">交通（租车+油费+过路费）</div>
+          <div class="budget-pct">22%</div>
+          <div class="budget-amount">¥6,500</div>
+        </div>
+        <div class="budget-row">
+          <div class="budget-color" style="background:#c4956a"></div>
+          <div class="budget-name">住宿（11晚酒店/民宿）</div>
+          <div class="budget-pct">39%</div>
+          <div class="budget-amount">¥11,800</div>
+        </div>
+        <div class="budget-row">
+          <div class="budget-color" style="background:#d4a853"></div>
+          <div class="budget-name">门票（国家公园年票+景点）</div>
+          <div class="budget-pct">4%</div>
+          <div class="budget-amount">¥1,100</div>
+        </div>
+        <div class="budget-row">
+          <div class="budget-color" style="background:#7a9a7a"></div>
+          <div class="budget-name">餐饮（早中晚餐+零食）</div>
+          <div class="budget-pct">24%</div>
+          <div class="budget-amount">¥7,200</div>
+        </div>
+        <div class="budget-row">
+          <div class="budget-color" style="background:#9a9088"></div>
+          <div class="budget-name">其他（购物/秀票/娱乐）</div>
+          <div class="budget-pct">11%</div>
+          <div class="budget-amount">¥3,400</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text2);margin-top:16px;text-align:center">* 预算为估算值，实际费用因季节、汇率、个人消费习惯而异。购物费用未包含在内。</p>
+  </div>
+</section>
+
+<!-- 实用贴士 -->
+<section class="section" id="tips">
+  <div class="section-header">
+    <div class="section-en">TIPS</div>
+    <h2 class="section-title">实用贴士</h2>
+    <div class="section-desc">行前必读，让旅途更顺畅</div>
+  </div>
+  <div class="tips-grid">
+
+    <div class="tip-card">
+      <div class="tip-title">租车</div>
+      <div class="tip-content">
+        推荐Alamo或Hertz，旧金山SFO机场取还。建议租SUV（如丰田RAV4），空间大适合长途。需带驾照原件+Hertz翻译件（或国际驾照）。提前在网上预订更便宜，记得买全险。
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-title">国家公园通行证</div>
+      <div class="tip-content">
+        美国国家公园年票$80/车/年，覆盖优胜美地和死亡谷。2人合买一张即可，在任意国家公园入口购买，有效期到次年同月。比单独买票划算（单园$35/车）。
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-title">时区</div>
+      <div class="tip-content">
+        旅行期间（9月底-10月初）美西实行夏令时PDT（UTC-7，西7区），与北京时差15小时。加州和内华达州同时区，不需要调表。11月初后转为冬令时PST（UTC-8）。
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-title">天气与穿衣</div>
+      <div class="tip-content">
+        海岸15-25°C，沙漠30-35°C（死亡谷注意防暑），山区0-15°C（Tioga Pass可能有雪）。建议分层穿衣，带防风外套和防晒。死亡谷中午极热，尽量早出晚归。
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-title">加油</div>
+      <div class="tip-content">
+        国内Visa/Mastercard信用卡可在美国加油机使用，需输入美国邮编（可输90210）。Costco加油站只接受Visa且价格最低，但需Costco会员卡。建议油量低于半箱就加，沙漠路段加油站少。
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-title">驾驶规则</div>
+      <div class="tip-content">
+        美国右侧行驶，限速严格（尤其小镇）。Stop标志必须完全停稳3秒。红灯可右转（除非有No Turn On Red标志）。看到校车停必须停。一号公路多弯，注意对向车辆。
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-title">住宿预订</div>
+      <div class="tip-content">
+        推荐Booking、Hotels、Agoda。国家公园内住宿需提前数月预订，El Portal和Mammoth建议提前1-2个月。拉斯维加斯周末价格高，工作日便宜。Cambria和Sonoma小镇选择较少，尽早订。
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-title">Costco会员卡</div>
+      <div class="tip-content">
+        国内办卡299元/年，美国实体店通用，比美国办卡（$60/年）便宜。可用于加油、购物、买水和零食。拉斯维加斯和洛杉矶附近都有Costco，适合补给。
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-title">需提前订票</div>
+      <div class="tip-content">
+        Rouge秀（建议提前1-2周官网买）、优胜美地Tioga Road（10月初可能因雪关闭，出发前查NPS官网）、Alcatraz岛（如去需提前1个月）、斯坦福校内停车（免费但需预约）。
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-title">购物</div>
+      <div class="tip-content">
+        主力在拉斯维加斯（税率8.25%最低，Premium Outlets），奢侈品去洛杉矶（比佛利山庄），补货在旧金山。奥特莱斯建议先去服务中心拿优惠券册。黑五在11月底，本次行程不涉及。
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-title">摄影器材</div>
+      <div class="tip-content">
+        佳能M50套机（15-45）够用，建议加55-250长焦拍野生动物和远景。大疆Pocket适合拍vlog和第一视角。一号公路、死亡谷、优胜美地都很出片，带备用电池和大容量存储卡。
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-title">其他注意</div>
+      <div class="tip-content">
+        带转换插头（美国是A型两扁脚）。手机开通国际漫游或买T-Mobile/eSIM。小费文化：餐厅15-20%，酒店行李$1-2/件，停车$2-5。护照随身携带，赌场和买酒需查ID。
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Wiki弹窗 -->
+<div class="modal" id="wikiModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-en" id="modalEn"></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-spots" id="modalSpots"></div>
+  </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <p>美西十二日自驾环线攻略 · 2人出行 · 2026年9月24日-10月5日</p>
+  <p style="margin-top:8px">本页面为静态HTML，可上传GitHub Pages托管 | 地图按钮需联网跳转</p>
+</footer>
+
+<script>
+// 行程展开
+document.querySelectorAll('.day-header').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const body=h.nextElementSibling;
+    const toggle=h.querySelector('.day-toggle');
+    body.classList.toggle('open');
+    toggle.textContent=body.classList.contains('open')?'收起 △':'展开 ▽';
+  });
+});
+
+// Wiki数据
+const wikiData={
+  '旧金山':{en:'San Francisco',body:'旧金山是美国加利福尼亚州太平洋沿岸的港口城市，以金门大桥、渔人码头、九曲花街和多元文化闻名。气候温和，四季如春，是美西旅行的起点和终点。',spots:['金门大桥','渔人码头','九曲花街','斯坦福大学']},
+  '蒙特雷':{en:'Monterey',body:'蒙特雷位于加州中部海岸，是一号公路上的重要节点。蒙特雷水族馆是世界顶级水族馆之一，附近的卡梅尔小镇以艺术氛围和童话小屋闻名。',spots:['17英里Drive','蒙特雷水族馆','卡梅尔小镇']},
+  '大苏尔':{en:'Big Sur',body:'大苏尔是加州一号公路最壮丽的一段，以悬崖海岸、Bixby Creek大桥和McWay瀑布闻名。被国家地理评为一生必去的50个地方之一。',spots:['Bixby大桥','McWay瀑布','赫氏古堡']},
+  '洛杉矶':{en:'Los Angeles',body:'洛杉矶是美国第二大城市，好莱坞的所在地。圣塔莫尼卡海滩、比佛利山庄、格里菲斯天文台都是必访之地。',spots:['好莱坞','圣塔莫尼卡','比佛利山庄','格里菲斯天文台']},
+  '拉斯维加斯':{en:'Las Vegas',body:'拉斯维加斯是内华达州最大城市，以赌博业、酒店秀场和夜生活闻名，被称为"世界娱乐之都"。大道上的豪华酒店和喷泉秀是主要看点。',spots:['Bellagio喷泉','Rouge秀','Premium Outlets','Fremont Street']},
+  '死亡谷':{en:'Death Valley',body:'死亡谷国家公园是美国本土最大的国家公园，也是北美最低点（恶水盆地-86米）。以极端高温、彩色山谷和沙漠地貌闻名。',spots:['恶水盆地','扎布里斯基角','艺术家调色板']},
+  'Mammoth':{en:'Mammoth Lakes',body:'马姆莫斯湖位于内华达山脉东侧，是滑雪和户外胜地。夏季湖泊众多，秋季黄叶满山，是前往优胜美地东门的重要中转站。',spots:['Mammoth湖','Tioga Pass','395公路']},
+  '优胜美地':{en:'Yosemite',body:'优胜美地国家公园是美国最著名的国家公园之一，以花岗岩峰林（Half Dome、El Capitan）、瀑布、红杉林和山谷风光闻名，是世界自然遗产。',spots:['Half Dome','El Capitan','冰川点','马里波萨红杉林']},
+  'Sonoma':{en:'Sonoma',body:'索诺玛是加州著名酒乡之一，以广场和Mission传教站为中心。相比纳帕更朴实，适合逛广场、品橄榄油和奶酪。',spots:['Sonoma广场','Mission传教站','橄榄油/奶酪']}
+};
+
+function openModal(name){
+  const d=wikiData[name];
+  if(!d)return;
+  document.getElementById('modalTitle').textContent=name;
+  document.getElementById('modalEn').textContent=d.en;
+  document.getElementById('modalBody').textContent=d.body;
+  document.getElementById('modalSpots').innerHTML=d.spots.map(s=>'<span class="spot-tag">'+s+'</span>').join('');
+  document.getElementById('wikiModal').classList.add('open');
+}
+function closeModal(){document.getElementById('wikiModal').classList.remove('open')}
+document.getElementById('wikiModal').addEventListener('click',e=>{if(e.target.id==='wikiModal')closeModal()});
+</script>
+</body>
+</html>
